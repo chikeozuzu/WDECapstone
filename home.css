@@ -1,9 +1,67 @@
-:root{--brand:#0d6efd}
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
-.banner{position:relative;display:flex;align-items:center;justify-content:center;gap:1rem;padding:0.5rem;background:#fff}
-.banner-img{width:28%;height:180px;object-fit:cover;border-radius:0.5rem}
-.banner-title{position:absolute;color:#fff;background:rgba(13,110,253,0.85);padding:.5rem 1rem;border-radius:.5rem;font-size:2rem}
-.contact-img{width:30px;height:30px;object-fit:cover;border-radius:50%}
-.contact-btn .contact-img{width:28px;height:28px}
-@media (max-width:768px){.banner-img{display:none}.banner{height:120px}.banner-title{position:static;background:transparent;color:var(--brand);font-size:1.5rem;padding:.25rem}}
-.footer{border-top:4px solid rgba(0,0,0,0.05)}
+:root {
+    --brand: #0d6efd
+}
+
+body {
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial
+}
+
+.banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 0.5rem;
+    background: #fff
+}
+
+.banner-img {
+    width: 28%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 0.5rem
+}
+
+.banner-title {
+    position: absolute;
+    color: #fff;
+    background: rgba(13, 110, 253, 0.85);
+    padding: .5rem 1rem;
+    border-radius: .5rem;
+    font-size: 2rem
+}
+
+.contact-img {
+    width: 30px;
+    height: 30px;
+    object-fit: cover;
+    border-radius: 50%
+}
+
+.contact-btn .contact-img {
+    width: 28px;
+    height: 28px
+}
+
+@media (max-width:768px) {
+    .banner-img {
+        display: none
+    }
+
+    .banner {
+        height: 120px
+    }
+
+    .banner-title {
+        position: static;
+        background: transparent;
+        color: var(--brand);
+        font-size: 1.5rem;
+        padding: .25rem
+    }
+}
+
+.footer {
+    border-top: 4px solid rgba(0, 0, 0, 0.05)
+}
