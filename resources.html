@@ -38,8 +38,111 @@
 		</header>
 
 		<main class="container my-5">
-			<h2>Resources</h2>
-			<p>Links and references for seasonal cooking and decorating.</p>
+			<!-- Two-Column Layout with Holiday Borders -->
+			<div class="row g-4">
+				<!-- Left Column: Policies -->
+				<div class="col-lg-6">
+					<div class="resource-card holiday-border-red">
+						<h3 class="mb-4">Policies for Requested Resources</h3>
+						
+						<div class="policy-section mb-4">
+							<h5 class="policy-title">Resource Availability</h5>
+							<p>Our curated collection of holiday resources is constantly updated to ensure you have access to the most current, relevant, and high-quality materials. Resources include cooking guides, ingredient sourcing tips, equipment recommendations, and seasonal inspiration. All resources are vetted for accuracy and practicality.</p>
+						</div>
+
+						<div class="policy-section mb-4">
+							<h5 class="policy-title">Request Processing</h5>
+							<p>Resource requests are processed within 3-5 business days. You will receive a confirmation email upon submission. We carefully review all requests to ensure we provide relevant and valuable materials aligned with your specific needs. Popular requests help us prioritize content development.</p>
+						</div>
+
+						<div class="policy-section mb-4">
+							<h5 class="policy-title">Resource Types Available</h5>
+							<p>We offer PDF guides, video tutorials, ingredient sourcing lists, equipment recommendations, nutritional information, allergen resources, dietary accommodation guides, and holiday planning checklists. Each resource type is designed to provide practical, immediately applicable information for your holiday kitchen needs.</p>
+						</div>
+
+						<div class="policy-section mb-4">
+							<h5 class="policy-title">Privacy & Usage</h5>
+							<p>All submitted requests are kept confidential and used only to improve our resource offerings. Your email will only be used to send requested materials and occasional updates about new resources. We respect your privacy and never share contact information with third parties.</p>
+						</div>
+
+						<div class="policy-section">
+							<h5 class="policy-title">Support & Feedback</h5>
+							<p>We value your feedback on resources provided. If you have suggestions for improvement or would like to request specific content, please use the Resource Request Form or contact us directly. Your input helps us create better, more useful holiday kitchen resources.</p>
+						</div>
+					</div>
+				</div>
+
+				<!-- Right Column: Request Form -->
+				<div class="col-lg-6">
+					<div class="resource-card holiday-border-green">
+						<h3 class="mb-4">Request Resources Form</h3>
+						
+						<form id="resourceRequestForm">
+							<div class="mb-3">
+								<label for="fullName" class="form-label">Full Name:</label>
+								<input type="text" class="form-control" id="fullName" name="fullName" required>
+							</div>
+
+							<div class="mb-3">
+								<label for="email" class="form-label">Email Address:</label>
+								<input type="email" class="form-control" id="email" name="email" required>
+							</div>
+
+							<div class="mb-3">
+								<label for="resourceType" class="form-label">Resource Type Needed:</label>
+								<select class="form-select" id="resourceType" name="resourceType" required>
+									<option value="">-- Select a resource type --</option>
+									<option value="pdf-guide">PDF Cooking Guide</option>
+									<option value="video-tutorial">Video Tutorial</option>
+									<option value="ingredient-sourcing">Ingredient Sourcing List</option>
+									<option value="equipment-rec">Equipment Recommendations</option>
+									<option value="nutrition-info">Nutritional Information</option>
+									<option value="allergen-guide">Allergen Resources</option>
+									<option value="dietary-guide">Dietary Accommodation Guide</option>
+									<option value="planning-checklist">Holiday Planning Checklist</option>
+								</select>
+							</div>
+
+							<div class="mb-3">
+								<label for="topic" class="form-label">Specific Topic or Recipe:</label>
+								<input type="text" class="form-control" id="topic" name="topic" placeholder="e.g., Vegan Turkey Alternative, Gluten-Free Stuffing" required>
+							</div>
+
+							<div class="mb-3">
+								<label for="urgency" class="form-label">How Soon Do You Need This?</label>
+								<select class="form-select" id="urgency" name="urgency" required>
+									<option value="">-- Select urgency level --</option>
+									<option value="immediate">Immediately (Within 24 hours)</option>
+									<option value="soon">Soon (Within 3 days)</option>
+									<option value="flexible">Flexible (Within a week)</option>
+									<option value="planning">Planning Ahead (Any time)</option>
+								</select>
+							</div>
+
+							<div class="mb-3">
+								<label for="additionalInfo" class="form-label">Additional Information or Comments:</label>
+								<textarea class="form-control" id="additionalInfo" name="additionalInfo" rows="3" placeholder="Tell us more about what you're looking for..."></textarea>
+							</div>
+
+							<div class="mb-3 form-check">
+								<input type="checkbox" class="form-check-input" id="newsletter" name="newsletter" value="subscribe">
+								<label class="form-check-label" for="newsletter">
+									Send me updates about new resources and holiday tips
+								</label>
+							</div>
+
+							<button type="submit" class="btn btn-primary me-2">Submit Request</button>
+							<button type="reset" class="btn btn-secondary">Clear Form</button>
+						</form>
+
+						<!-- Success Message -->
+						<div id="successMessage" class="alert alert-success alert-dismissible fade show mt-4" role="alert" style="display: none;">
+							<strong>Request Submitted!</strong> We'll process your request and send the resources to your email within 3-5 business days.
+							<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+						</div>
+					</div>
+				</div>
+			</div>
 		</main>
 
 		<footer class="footer bg-primary text-light text-center py-2">
@@ -47,6 +150,58 @@
 		</footer>
 
 		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-		<script src="index.js"></script>
-	</body>
+		<script src="index.js"></script>	<script>
+		// Resource request form handling
+		document.getElementById('resourceRequestForm').addEventListener('submit', function(e) {
+			e.preventDefault();
+			
+			try {
+				// Get form values
+				const formData = {
+					name: document.getElementById('fullName').value,
+					email: document.getElementById('email').value,
+					resourceType: document.getElementById('resourceType').value,
+					topic: document.getElementById('topic').value,
+					urgency: document.getElementById('urgency').value,
+					additionalInfo: document.getElementById('additionalInfo').value,
+					newsletter: document.getElementById('newsletter').checked,
+					timestamp: new Date().toLocaleString()
+				};
+				
+				// Validate email format
+				const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+				if (!emailRegex.test(formData.email)) {
+					alert('Please enter a valid email address');
+					return;
+				}
+				
+				// Store request data (in real app, this would go to a backend)
+				const existingRequests = JSON.parse(localStorage.getItem('resourceRequests') || '[]');
+				existingRequests.push(formData);
+				localStorage.setItem('resourceRequests', JSON.stringify(existingRequests));
+				
+				// Log for demonstration
+				console.log('Resource Request Submitted:', formData);
+				
+				// Show success message
+				const successMsg = document.getElementById('successMessage');
+				successMsg.style.display = 'block';
+				
+				// Scroll to success message
+				successMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+				
+				// Reset form
+				this.reset();
+				
+				// Hide success message after 6 seconds
+				setTimeout(() => {
+					successMsg.style.display = 'none';
+				}, 6000);
+				
+			} catch (err) {
+				console.error('Form submission error:', err);
+				alert('An error occurred. Please try again.');
+			}
+		});
+	</script>	</body>
 </html>
